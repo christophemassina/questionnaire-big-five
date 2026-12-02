@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mon profil Big Five</title>
+<title>Mon profil d'entraîneur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -57,18 +57,18 @@ button.main{background:var(--red);border-color:var(--red);color:#fff}button:focu
 <section class="hero">
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#d62839"/><circle cx="60" cy="150" r="38" fill="#2a9d8f"/><circle cx="165" cy="165" r="18" fill="#e9c46a"/></svg>
 <p class="who">CCS Accompagnement et préparation mentale</p>
-<h1>Mon profil Big Five</h1>
-<p class="lead">Vingt affirmations pour situer votre personnalité sur les cinq grandes dimensions. Répondez spontanément : il n'y a ni bonne ni mauvaise réponse.</p>
+<h1>Mon profil d'entraîneur</h1>
+<p class="lead">Vingt affirmations pour mieux vous connaître comme entraîneur, à partir des cinq grandes dimensions de la personnalité (Big Five). Répondez spontanément : il n'y a ni bonne ni mauvaise réponse.</p>
 <div class="info"><span>20 questions</span><span>5 minutes environ</span><span>Rien n'est envoyé : vos réponses restent sur cet écran</span></div>
 </section>
 
 <div class="bar"><p id="count">0 / 20 réponses</p><div class="track"><i id="prog"></i></div></div>
 
-<p class="lead" style="margin-top:14px">Pour chaque affirmation, dites à quel point elle vous décrit en général.</p>
+<p class="lead" style="margin-top:14px">Pour chaque affirmation, dites à quel point elle vous décrit dans votre rôle d'entraîneur.</p>
 <div id="qs"></div>
 
 <section class="res" id="resultats">
-<h2>Votre profil</h2>
+<h2>Votre profil d'entraîneur</h2>
 <p class="lead" id="sum">Répondez à toutes les questions d'une dimension pour voir son score.</p>
 <div id="dims"></div>
 <div class="actions">
@@ -76,54 +76,55 @@ button.main{background:var(--red);border-color:var(--red);color:#fff}button:focu
 <button id="reset" type="button">Recommencer</button>
 </div>
 <p id="msg" aria-live="polite"></p>
-<p class="note">Items traduits et adaptés du Mini-IPIP (Donnellan et al., 2006), issu de l'International Personality Item Pool, du domaine public. Scores de 1 à 5, non étalonnés : ce questionnaire sert à ouvrir la discussion entre l'athlète et son entraîneur. Ce n'est ni un test validé dans cette version, ni un outil de sélection ou de diagnostic.</p>
+<div class="dim" id="after"><strong style="font-size:19px">Et maintenant ?</strong><h4>Pour aller plus loin</h4><p>Quelle dimension vous ressemble le plus ? Avec quel type d'athlète êtes-vous naturellement à l'aise ? Et qu'est-ce qui pourrait gêner un athlète très différent de vous ?</p></div>
+<p class="note">Structure inspirée du Mini-IPIP (Donnellan et al., 2006, International Personality Item Pool, domaine public), affirmations reformulées en situation d'entraînement. Scores de 1 à 5, non étalonnés : un support de réflexion personnelle, ni un test validé, ni un outil d'évaluation.</p>
 </section>
 </main>
 <script>
 {
 const D={
 E:{n:"Extraversion",c:"#d62839",lo:"Se ressource seul",hi:"Tire son énergie des autres",
- L:["Se ressource au calme, préfère la concentration intérieure. Peut paraître distant avant une compétition alors qu'il se prépare.","Lui laisser un espace calme avant l'effort. Privilégier les échanges en tête-à-tête."],
- M:["S'adapte : apprécie le groupe comme les moments seul.","Alterner temps collectifs et temps individuels."],
- H:["Tire son énergie du groupe, s'exprime facilement, aime l'ambiance. Peut s'ennuyer dans un travail répétitif et solitaire.","Lui donner un rôle dans le groupe, varier les situations, canaliser l'énergie avant l'effort."]},
+ L:["Une présence calme et posée, une vraie qualité d'écoute. Vous rassurez sans en faire trop.","Penser à aller vers chaque athlète et à montrer votre énergie quand le groupe en a besoin."],
+ M:["Vous savez animer le groupe comme vous mettre en retrait.","Repérer ce que chaque situation demande : élan collectif ou échange discret."],
+ H:["Vous entraînez le groupe, créez de l'élan et de l'ambiance.","Laisser de la place aux athlètes plus réservés et ne pas occuper toute la parole."]},
 A:{n:"Agréabilité",c:"#2a9d8f",lo:"Direct, s'affirme",hi:"Coopératif, attentif",
- L:["Direct, s'affirme, assume la confrontation. Peut créer des tensions dans le groupe.","Cadrer clairement les règles du collectif, valoriser l'engagement sans laisser passer les écarts."],
- M:["Coopère volontiers, sait aussi s'affirmer quand il le faut.","Le solliciter comme relais dans les moments de tension."],
- H:["Coopératif, sensible aux autres, ciment du groupe. Peut éviter le conflit et avoir du mal à s'imposer face à l'adversaire.","Travailler l'affirmation et l'agressivité positive en compétition, l'aider à dire ce qui ne va pas."]},
+ L:["Franchise, exigence, vous tenez le cadre sans hésiter.","Soigner la façon de dire : valoriser autant que vous recadrez, garder le lien."],
+ M:["Vous savez coopérer et vous affirmer selon les moments.","Rester juste dans les deux registres, avec tous les athlètes."],
+ H:["Écoute, confiance, attention aux autres : vous êtes un ciment pour le groupe.","Oser recadrer et ne pas éviter les conflits nécessaires : le protocole d'amélioration est fait pour ça."]},
 C:{n:"Conscienciosité",c:"#457b9d",lo:"Spontané, souple",hi:"Rigoureux, organisé",
- L:["Spontané, s'adapte à l'imprévu, mais se disperse et tient moins les routines.","Fixer des objectifs courts et concrets, construire peu de routines mais les tenir."],
- M:["Organisé sans rigidité.","Co-construire le plan d'entraînement avec lui."],
- H:["Rigoureux, fiable, attaché à ses routines et au travail bien fait. Peut devenir rigide ou perfectionniste face à l'imprévu.","Préparer aussi l'imprévu (plan B), valoriser les progrès plutôt que la perfection."]},
+ L:["Souplesse et sens de l'improvisation : vous vous adaptez vite à l'imprévu.","Structurer davantage le plan d'entraînement et tenir le suivi dans la durée."],
+ M:["Organisé sans être rigide.","Garder un plan clair tout en restant ouvert aux ajustements."],
+ H:["Rigueur, planification, fiabilité : vos athlètes savent où ils vont.","Éviter la rigidité : laisser de la place à l'imprévu et à l'initiative des athlètes."]},
 N:{n:"Sensibilité émotionnelle",c:"#f4a261",lo:"Calme sous pression",hi:"Réactif au stress",
- L:["Reste calme sous pression, récupère vite après un échec. Peut sous-estimer les signaux d'alerte.","Vérifier régulièrement comment il va vraiment, ne pas confondre calme et absence de difficulté."],
- M:["Ressent le stress sans être débordé.","Entretenir des routines de préparation simples."],
- H:["Ressent fortement le stress, peut ruminer ou douter. C'est aussi une grande sensibilité aux enjeux.","Outils de régulation (respiration, routines, accueil des émotions), feedbacks rassurants et factuels."]},
+ L:["Calme et stabilité sous pression : vous rassurez en compétition.","Ne pas sous-estimer le stress de vos athlètes, même quand vous, vous êtes serein."],
+ M:["Vous ressentez la pression sans être débordé.","Garder vos routines de préparation, pour vous comme pour vos athlètes."],
+ H:["Une grande sensibilité aux enjeux et aux signaux faibles.","Votre stress se transmet : utilisez vos propres outils de régulation avant et pendant la compétition."]},
 O:{n:"Ouverture",c:"#e9c46a",lo:"Aime le connu",hi:"Curieux, aime la nouveauté",
- L:["Préfère le connu et les méthodes éprouvées. Le changement doit avoir du sens.","Expliquer le pourquoi d'une nouveauté, l'introduire progressivement."],
- M:["Ouvert à la nouveauté quand elle est utile.","Proposer des variations autour d'une base stable."],
- H:["Curieux, imaginatif, aime essayer et comprendre. Peut se lasser des répétitions.","Varier les exercices, l'impliquer dans la recherche de solutions."]}
+ L:["Constance et méthodes éprouvées : vous savez ce qui marche.","Rester ouvert aux nouvelles approches et aux idées de vos athlètes."],
+ M:["Ouvert aux nouveautés quand elles sont utiles.","Proposer des variations autour d'une base stable."],
+ H:["Curiosité et créativité : vous renouvelez vos séances et vos approches.","Ne pas tout changer trop souvent : vos athlètes ont aussi besoin de repères stables."]}
 };
 const Q=[
-["E","Dans un groupe, je suis souvent celui ou celle qui met l'ambiance.",0],
-["A","Je suis sensible à ce que ressentent les autres.",0],
-["C","Je fais tout de suite ce que j'ai à faire.",0],
-["N","Mon humeur change souvent.",0],
-["O","J'ai une imagination débordante.",0],
-["E","Je parle peu.",1],
-["A","Les problèmes des autres ne m'intéressent pas vraiment.",1],
-["C","J'oublie souvent de ranger mes affaires.",1],
-["N","Je suis détendu(e) la plupart du temps.",1],
-["O","Les idées abstraites ne m'intéressent pas.",1],
-["E","En groupe, je vais parler à beaucoup de personnes différentes.",0],
-["A","Je ressens les émotions des autres.",0],
-["C","J'aime que les choses soient en ordre.",0],
-["N","Je me contrarie facilement.",0],
-["O","J'ai du mal à comprendre les idées abstraites.",1],
-["E","Je reste plutôt en retrait.",1],
-["A","Je ne m'intéresse pas vraiment aux autres.",1],
-["C","Je fais souvent les choses de façon brouillonne.",1],
-["N","Je me sens rarement triste ou abattu(e).",1],
-["O","Je n'ai pas beaucoup d'imagination.",1]
+["E","Avec mon groupe, c'est souvent moi qui mets l'ambiance.",0],
+["A","Je suis sensible à ce que ressentent mes athlètes.",0],
+["C","Je prépare mes séances à l'avance.",0],
+["N","Mon humeur varie souvent d'une séance à l'autre.",0],
+["O","J'aime inventer de nouveaux exercices ou de nouvelles façons d'entraîner.",0],
+["E","En dehors des séances, je parle peu.",1],
+["A","Les difficultés personnelles de mes athlètes ne me concernent pas vraiment.",1],
+["C","Il m'arrive souvent d'improviser mes séances faute de les avoir préparées.",1],
+["N","En compétition, je reste détendu(e) la plupart du temps.",1],
+["O","Les approches nouvelles de l'entraînement m'intéressent peu.",1],
+["E","En stage ou en compétition, je vais facilement parler à beaucoup de monde.",0],
+["A","Je perçois rapidement l'état émotionnel du groupe.",0],
+["C","J'aime que l'organisation soit claire et tenue.",0],
+["N","Je me contrarie facilement quand une séance ne se passe pas comme prévu.",0],
+["O","Je préfère rester sur les méthodes qui ont fait leurs preuves.",1],
+["E","Dans les réunions de staff, je reste plutôt en retrait.",1],
+["A","Je m'intéresse peu à ce que vivent les autres membres du staff.",1],
+["C","Je laisse souvent traîner le suivi de mes athlètes (bilans, carnets, objectifs).",1],
+["N","Je me sens rarement abattu(e) après une défaite de mes athlètes.",1],
+["O","Je manque d'idées quand il faut renouveler mes séances.",1]
 ];
 const S=["Pas du tout moi","Plutôt pas","Ni l'un ni l'autre","Plutôt moi","Tout à fait moi"];
 const ans=Array(Q.length).fill(null);
@@ -137,15 +138,15 @@ function upd(){
  const n=ans.filter(a=>a!==null).length;
  document.getElementById('count').textContent=`${n} / ${Q.length} réponses`;
  document.getElementById('prog').style.width=(n/Q.length*100)+'%';
- document.getElementById('sum').textContent=n===Q.length?"Questionnaire terminé. Lisez chaque dimension comme une tendance, à discuter avec votre entraîneur.":`Encore ${Q.length-n} réponse(s). Chaque dimension s'affiche dès que ses quatre questions sont remplies.`;
+ document.getElementById('sum').textContent=n===Q.length?"Questionnaire terminé. Lisez chaque dimension comme une tendance : aucun pôle n'est meilleur que l'autre.":`Encore ${Q.length-n} réponse(s). Chaque dimension s'affiche dès que ses quatre questions sont remplies.`;
  document.getElementById('dims').innerHTML=Object.keys(D).map(k=>{const d=D[k],v=score(k);
   if(v===null)return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>— / 5</b></div><p class="pending">En attente des réponses.</p></div>`;
   const b=band(v);
-  return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>${fmt(v)} / 5 · ${bl[b]}</b></div><div class="gauge"><i style="width:${(v-1)/4*100}%;background:${d.c}"></i></div><div class="ends"><span>${d.lo}</span><span>${d.hi}</span></div><h4>Dans le sport</h4><p>${d[b][0]}</p><h4>Piste pour l'entraîneur</h4><p>${d[b][1]}</p></div>`}).join('');
+  return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>${fmt(v)} / 5 · ${bl[b]}</b></div><div class="gauge"><i style="width:${(v-1)/4*100}%;background:${d.c}"></i></div><div class="ends"><span>${d.lo}</span><span>${d.hi}</span></div><h4>Votre force</h4><p>${d[b][0]}</p><h4>Votre point de vigilance</h4><p>${d[b][1]}</p></div>`}).join('');
 }
 const msg=document.getElementById('msg');
 document.getElementById('copy').addEventListener('click',async()=>{
- const lines=["Mon profil Big Five"].concat(Object.keys(D).map(k=>{const v=score(k);return `${D[k].n} : ${v===null?"incomplet":fmt(v)+" / 5 ("+bl[band(v)]+")"}`}));
+ const lines=["Mon profil d'entraîneur (Big Five)"].concat(Object.keys(D).map(k=>{const v=score(k);return `${D[k].n} : ${v===null?"incomplet":fmt(v)+" / 5 ("+bl[band(v)]+")"}`}));
  try{await navigator.clipboard.writeText(lines.join("\n"));msg.textContent="Résultats copiés : vous pouvez les coller dans un message ou un document."}catch(e){msg.textContent="La copie n'est pas disponible ici : notez vos scores à la main."}
 });
 let armed=false;const rb=document.getElementById('reset');
