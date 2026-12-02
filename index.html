@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon profil Big Five</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, clair, bienveillant, comme un carnet d'entraînement
+   IDEA: la fiche de suivi qu'un entraîneur remplit avec son athlète
+   PICTURE: le questionnaire lui-même, puis le profil en cinq jauges
+   COLOUR and TYPE: encre marine, rouge, vert d'eau, or ; Source Serif + Source Sans
+   LAYOUT: une colonne calme, progression collante, résultats en jauges larges */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121c27);--card:light-dark(#eef2f6,#1b2a3a);--ink:light-dark(#1b2a3a,#eef2f6);
+--muted:light-dark(#5b6b7c,#a9b6c4);--line:light-dark(#d7dfe7,#2c3e52);--red:#d62839;--teal:#2a9d8f;--gold:#e9c46a;--blue:#457b9d;--orange:#f4a261}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.hero{background:#1b2a3a;color:#eef2f6;border-radius:18px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.hero .lead{color:#c9d4df}.hero svg{position:absolute;right:-30px;top:-30px;width:220px;height:220px;opacity:.9}
+.hero>*{position:relative}.who{font-weight:700;color:var(--gold);margin:0 0 6px;font-size:15px}
+.info{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:#c9d4df;margin-top:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin:22px 0 8px}
+.track{height:10px;border-radius:6px;background:var(--card);overflow:hidden}.track i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.bar p{margin:0 0 6px;font-weight:600;font-size:15px}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 10px;font-weight:600}.q p span{color:var(--muted);font-weight:400;margin-right:6px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{cursor:pointer}.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.2;background:var(--bg)}
+.scale input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.scale input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.res{margin-top:36px}.dim{background:var(--card);border-radius:14px;padding:18px 20px;margin:12px 0}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.dh strong{font-size:19px}.dh b{white-space:nowrap;font-size:19px}
+.gauge{position:relative;height:14px;border-radius:8px;background:var(--bg);margin:10px 0 6px;overflow:hidden}.gauge i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dim h4{margin:12px 0 2px;font-size:15px;color:var(--muted)}.dim p{margin:0}
+.pending{color:var(--muted);font-style:italic}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+#msg{font-size:15px;color:var(--teal);font-weight:600;min-height:1.4em}
+@media(max-width:600px){.scale span{font-size:13px;min-height:52px}.hero svg{width:150px;height:150px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#d62839"/><circle cx="60" cy="150" r="38" fill="#2a9d8f"/><circle cx="165" cy="165" r="18" fill="#e9c46a"/></svg>
+<p class="who">CCS Accompagnement et préparation mentale</p>
+<h1>Mon profil Big Five</h1>
+<p class="lead">Vingt affirmations pour situer votre personnalité sur les cinq grandes dimensions. Répondez spontanément : il n'y a ni bonne ni mauvaise réponse.</p>
+<div class="info"><span>20 questions</span><span>5 minutes environ</span><span>Rien n'est envoyé : vos réponses restent sur cet écran</span></div>
+</section>
+
+<div class="bar"><p id="count">0 / 20 réponses</p><div class="track"><i id="prog"></i></div></div>
+
+<p class="lead" style="margin-top:14px">Pour chaque affirmation, dites à quel point elle vous décrit en général.</p>
+<div id="qs"></div>
+
+<section class="res" id="resultats">
+<h2>Votre profil</h2>
+<p class="lead" id="sum">Répondez à toutes les questions d'une dimension pour voir son score.</p>
+<div id="dims"></div>
+<div class="actions">
+<button class="main" id="copy" type="button">Copier mes résultats</button>
+<button id="reset" type="button">Recommencer</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+<p class="note">Items traduits et adaptés du Mini-IPIP (Donnellan et al., 2006), issu de l'International Personality Item Pool, du domaine public. Scores de 1 à 5, non étalonnés : ce questionnaire sert à ouvrir la discussion entre l'athlète et son entraîneur. Ce n'est ni un test validé dans cette version, ni un outil de sélection ou de diagnostic.</p>
+</section>
+</main>
+<script>
+{
+const D={
+E:{n:"Extraversion",c:"#d62839",lo:"Se ressource seul",hi:"Tire son énergie des autres",
+ L:["Se ressource au calme, préfère la concentration intérieure. Peut paraître distant avant une compétition alors qu'il se prépare.","Lui laisser un espace calme avant l'effort. Privilégier les échanges en tête-à-tête."],
+ M:["S'adapte : apprécie le groupe comme les moments seul.","Alterner temps collectifs et temps individuels."],
+ H:["Tire son énergie du groupe, s'exprime facilement, aime l'ambiance. Peut s'ennuyer dans un travail répétitif et solitaire.","Lui donner un rôle dans le groupe, varier les situations, canaliser l'énergie avant l'effort."]},
+A:{n:"Agréabilité",c:"#2a9d8f",lo:"Direct, s'affirme",hi:"Coopératif, attentif",
+ L:["Direct, s'affirme, assume la confrontation. Peut créer des tensions dans le groupe.","Cadrer clairement les règles du collectif, valoriser l'engagement sans laisser passer les écarts."],
+ M:["Coopère volontiers, sait aussi s'affirmer quand il le faut.","Le solliciter comme relais dans les moments de tension."],
+ H:["Coopératif, sensible aux autres, ciment du groupe. Peut éviter le conflit et avoir du mal à s'imposer face à l'adversaire.","Travailler l'affirmation et l'agressivité positive en compétition, l'aider à dire ce qui ne va pas."]},
+C:{n:"Conscienciosité",c:"#457b9d",lo:"Spontané, souple",hi:"Rigoureux, organisé",
+ L:["Spontané, s'adapte à l'imprévu, mais se disperse et tient moins les routines.","Fixer des objectifs courts et concrets, construire peu de routines mais les tenir."],
+ M:["Organisé sans rigidité.","Co-construire le plan d'entraînement avec lui."],
+ H:["Rigoureux, fiable, attaché à ses routines et au travail bien fait. Peut devenir rigide ou perfectionniste face à l'imprévu.","Préparer aussi l'imprévu (plan B), valoriser les progrès plutôt que la perfection."]},
+N:{n:"Sensibilité émotionnelle",c:"#f4a261",lo:"Calme sous pression",hi:"Réactif au stress",
+ L:["Reste calme sous pression, récupère vite après un échec. Peut sous-estimer les signaux d'alerte.","Vérifier régulièrement comment il va vraiment, ne pas confondre calme et absence de difficulté."],
+ M:["Ressent le stress sans être débordé.","Entretenir des routines de préparation simples."],
+ H:["Ressent fortement le stress, peut ruminer ou douter. C'est aussi une grande sensibilité aux enjeux.","Outils de régulation (respiration, routines, accueil des émotions), feedbacks rassurants et factuels."]},
+O:{n:"Ouverture",c:"#e9c46a",lo:"Aime le connu",hi:"Curieux, aime la nouveauté",
+ L:["Préfère le connu et les méthodes éprouvées. Le changement doit avoir du sens.","Expliquer le pourquoi d'une nouveauté, l'introduire progressivement."],
+ M:["Ouvert à la nouveauté quand elle est utile.","Proposer des variations autour d'une base stable."],
+ H:["Curieux, imaginatif, aime essayer et comprendre. Peut se lasser des répétitions.","Varier les exercices, l'impliquer dans la recherche de solutions."]}
+};
+const Q=[
+["E","Dans un groupe, je suis souvent celui ou celle qui met l'ambiance.",0],
+["A","Je suis sensible à ce que ressentent les autres.",0],
+["C","Je fais tout de suite ce que j'ai à faire.",0],
+["N","Mon humeur change souvent.",0],
+["O","J'ai une imagination débordante.",0],
+["E","Je parle peu.",1],
+["A","Les problèmes des autres ne m'intéressent pas vraiment.",1],
+["C","J'oublie souvent de ranger mes affaires.",1],
+["N","Je suis détendu(e) la plupart du temps.",1],
+["O","Les idées abstraites ne m'intéressent pas.",1],
+["E","En groupe, je vais parler à beaucoup de personnes différentes.",0],
+["A","Je ressens les émotions des autres.",0],
+["C","J'aime que les choses soient en ordre.",0],
+["N","Je me contrarie facilement.",0],
+["O","J'ai du mal à comprendre les idées abstraites.",1],
+["E","Je reste plutôt en retrait.",1],
+["A","Je ne m'intéresse pas vraiment aux autres.",1],
+["C","Je fais souvent les choses de façon brouillonne.",1],
+["N","Je me sens rarement triste ou abattu(e).",1],
+["O","Je n'ai pas beaucoup d'imagination.",1]
+];
+const S=["Pas du tout moi","Plutôt pas","Ni l'un ni l'autre","Plutôt moi","Tout à fait moi"];
+const ans=Array(Q.length).fill(null);
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map((q,i)=>`<div class="q" role="radiogroup" aria-labelledby="t${i}"><p id="t${i}"><span>${i+1}.</span>${q[1]}</p><div class="scale">${S.map((l,v)=>`<label><input type="radio" name="q${i}" value="${v+1}"><span>${l}</span></label>`).join('')}</div></div>`).join('');
+qs.addEventListener('change',e=>{const t=e.target;if(t.name){ans[+t.name.slice(1)]=+t.value;upd()}});
+const score=k=>{const ix=Q.map((q,i)=>q[0]===k?i:-1).filter(i=>i>=0);if(ix.some(i=>ans[i]===null))return null;return ix.reduce((s,i)=>s+(Q[i][2]?6-ans[i]:ans[i]),0)/ix.length};
+const band=v=>v<2.5?"L":v<3.6?"M":"H",bl={L:"plutôt bas",M:"intermédiaire",H:"plutôt élevé"};
+const fmt=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+function upd(){
+ const n=ans.filter(a=>a!==null).length;
+ document.getElementById('count').textContent=`${n} / ${Q.length} réponses`;
+ document.getElementById('prog').style.width=(n/Q.length*100)+'%';
+ document.getElementById('sum').textContent=n===Q.length?"Questionnaire terminé. Lisez chaque dimension comme une tendance, à discuter avec votre entraîneur.":`Encore ${Q.length-n} réponse(s). Chaque dimension s'affiche dès que ses quatre questions sont remplies.`;
+ document.getElementById('dims').innerHTML=Object.keys(D).map(k=>{const d=D[k],v=score(k);
+  if(v===null)return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>— / 5</b></div><p class="pending">En attente des réponses.</p></div>`;
+  const b=band(v);
+  return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>${fmt(v)} / 5 · ${bl[b]}</b></div><div class="gauge"><i style="width:${(v-1)/4*100}%;background:${d.c}"></i></div><div class="ends"><span>${d.lo}</span><span>${d.hi}</span></div><h4>Dans le sport</h4><p>${d[b][0]}</p><h4>Piste pour l'entraîneur</h4><p>${d[b][1]}</p></div>`}).join('');
+}
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+ const lines=["Mon profil Big Five"].concat(Object.keys(D).map(k=>{const v=score(k);return `${D[k].n} : ${v===null?"incomplet":fmt(v)+" / 5 ("+bl[band(v)]+")"}`}));
+ try{await navigator.clipboard.writeText(lines.join("\n"));msg.textContent="Résultats copiés : vous pouvez les coller dans un message ou un document."}catch(e){msg.textContent="La copie n'est pas disponible ici : notez vos scores à la main."}
+});
+let armed=false;const rb=document.getElementById('reset');
+rb.addEventListener('click',()=>{
+ if(!armed){armed=true;rb.textContent="Confirmer : tout effacer ?";setTimeout(()=>{armed=false;rb.textContent="Recommencer"},4000);return}
+ armed=false;rb.textContent="Recommencer";ans.fill(null);qs.querySelectorAll('input').forEach(r=>r.checked=false);upd();msg.textContent="Réponses effacées.";window.scrollTo(0,0);
+});
+upd();
+}
+</script>
+</body>
+</html>
