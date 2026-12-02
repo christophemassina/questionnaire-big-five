@@ -58,11 +58,11 @@ button.main{background:var(--red);border-color:var(--red);color:#fff}button:focu
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#d62839"/><circle cx="60" cy="150" r="38" fill="#2a9d8f"/><circle cx="165" cy="165" r="18" fill="#e9c46a"/></svg>
 <p class="who">CCS Accompagnement et préparation mentale</p>
 <h1>Mon profil d'entraîneur</h1>
-<p class="lead">Vingt affirmations pour mieux vous connaître comme entraîneur, à partir des cinq grandes dimensions de la personnalité (Big Five). Répondez spontanément : il n'y a ni bonne ni mauvaise réponse.</p>
-<div class="info"><span>20 questions</span><span>5 minutes environ</span><span>Rien n'est envoyé : vos réponses restent sur cet écran</span></div>
+<p class="lead">Trente affirmations pour mieux vous connaître comme entraîneur, à partir des cinq grandes dimensions de la personnalité (Big Five). Répondez spontanément : il n'y a ni bonne ni mauvaise réponse.</p>
+<div class="info"><span>30 questions</span><span>8 minutes environ</span><span>Rien n'est envoyé : vos réponses restent sur cet écran</span></div>
 </section>
 
-<div class="bar"><p id="count">0 / 20 réponses</p><div class="track"><i id="prog"></i></div></div>
+<div class="bar"><p id="count">0 / 30 réponses</p><div class="track"><i id="prog"></i></div></div>
 
 <p class="lead" style="margin-top:14px">Pour chaque affirmation, dites à quel point elle vous décrit dans votre rôle d'entraîneur.</p>
 <div id="qs"></div>
@@ -124,7 +124,17 @@ const Q=[
 ["A","Je m'intéresse peu à ce que vivent les autres membres du staff.",1],
 ["C","Je laisse souvent traîner le suivi de mes athlètes (bilans, carnets, objectifs).",1],
 ["N","Je me sens rarement abattu(e) après une défaite de mes athlètes.",1],
-["O","Je manque d'idées quand il faut renouveler mes séances.",1]
+["O","Je manque d'idées quand il faut renouveler mes séances.",1],
+["E","J'aime prendre la parole devant le groupe.",0],
+["A","Je fais facilement confiance à mes athlètes.",0],
+["C","Je fixe des objectifs précis à chacun de mes athlètes.",0],
+["N","Avant une compétition importante, je suis souvent tendu(e) ou inquiet(e).",0],
+["O","Je m'intéresse à ce qui se fait dans d'autres sports pour enrichir ma pratique.",0],
+["E","Après une longue journée de stage, j'ai besoin de m'isoler pour récupérer.",1],
+["A","Je peux être dur(e) dans ma façon de dire les choses.",1],
+["C","J'ai du mal à tenir dans la durée le plan que j'ai fixé.",1],
+["N","Après une mauvaise séance, je passe vite à autre chose.",1],
+["O","Les formations sur la préparation mentale ou la pédagogie m'apportent peu.",1]
 ];
 const S=["Pas du tout moi","Plutôt pas","Ni l'un ni l'autre","Plutôt moi","Tout à fait moi"];
 const ans=Array(Q.length).fill(null);
@@ -138,7 +148,7 @@ function upd(){
  const n=ans.filter(a=>a!==null).length;
  document.getElementById('count').textContent=`${n} / ${Q.length} réponses`;
  document.getElementById('prog').style.width=(n/Q.length*100)+'%';
- document.getElementById('sum').textContent=n===Q.length?"Questionnaire terminé. Lisez chaque dimension comme une tendance : aucun pôle n'est meilleur que l'autre.":`Encore ${Q.length-n} réponse(s). Chaque dimension s'affiche dès que ses quatre questions sont remplies.`;
+ document.getElementById('sum').textContent=n===Q.length?"Questionnaire terminé. Lisez chaque dimension comme une tendance : aucun pôle n'est meilleur que l'autre.":`Encore ${Q.length-n} réponse(s). Chaque dimension s'affiche dès que ses six questions sont remplies.`;
  document.getElementById('dims').innerHTML=Object.keys(D).map(k=>{const d=D[k],v=score(k);
   if(v===null)return `<div class="dim"><div class="dh"><strong>${d.n}</strong><b>— / 5</b></div><p class="pending">En attente des réponses.</p></div>`;
   const b=band(v);
